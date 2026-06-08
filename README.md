@@ -184,14 +184,14 @@ predict_file("my_recording.wav")
 **Augmentation skipped** — run `pip install librosa soundfile` and restart the kernel.
 
 
-------------------------------------------------------------------------------------
+##------------------------------------------------------------------------------------
 # Code Execution Order
 
 ## Project Structure
 dataset/
 ├── labels.csv
-├── audio/          ← 원본 오디오 파일
-└── mel_cache/      ← 전처리 캐시 (.npy)
+├── audio/          ← origin audio file
+└── mel_cache/      ← pre-processed cache (.npy)
 
 ## Execution Method
 
@@ -201,9 +201,9 @@ dataset/
 3. Run in the order below
    - Cell 1 (Config)
    - Cell 2b (Leakage Fix)
-   - Cell 2c (Leakage Verify) → ✅ NO LEAKAGE 확인
-   - Cell 5 (Random Forest Check) → ✅ Looks clean 확인
-   - Cell 캐시생성 → mel_cache 폴더 생성됨 (약 10~20분)
+   - Cell 2c (Leakage Verify) → ✅ Check the NO LEAKAGE
+   - Cell 5 (Random Forest Check) → ✅ Check the Looks clean
+   - Cell "Making cache" → be created mel_cache folder (about 10~20m)
 4. `mel_cache` Compressing a folder to zip
 
 ### STEP 2 — Google Drive Upload
@@ -229,7 +229,7 @@ Upload to Drive in the structure below:
 - If the Colab session disconnects, you need to unzip mel_cache again (Cell 1 handles this automatically).
 - Keep num_workers=0 fixed (for Windows Jupyter compatibility).
 
-## 예상 학습 시간
+## learning time prediction
 | environment | per epoch | 30 epoch |
 |------|---------|----------|
 | local CPU | ~9m | ~5h |
