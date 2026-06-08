@@ -8,12 +8,12 @@ Deep learning project for **STS2012** that classifies animal sounds into 6 class
 
 | Class | Source | Real clips |
 |---|---|---|
-| 🐦 bird | YashNita + ESC-50 | 320 |
+| 🐦 bird | YashNita + ESC-50 + AI hub | 4630 |
 | 🐱 cat | YashNita + ESC-50 | 240 |
-| 🐄 cow | YashNita + ESC-50 | 115 |
+| 🐄 cow | YashNita + ESC-50 + AI hub | 4564 |
 | 🐶 dog | YashNita + ESC-50 | 240 |
-| 🐸 frog | YashNita + ESC-50 | 75 |
-| 🐒 macaque | earthspecies (Internet Archive) | 1000 |
+| 🐸 frog | YashNita + ESC-50 + AI hub | 1052 |
+| chicken | AI hub | 940 |
 
 Augmentation (pitch shift, time stretch, noise) is applied **only to the training set** to reach 1000 clips per class. The test set contains **real clips only** — no augmented clips, zero leakage.
 
@@ -30,7 +30,6 @@ project/
       cow/        *.wav
       dog/        *.wav
       frog/       *.wav
-      macaque/    *.wav
     labels.csv
     best_model.pt          ← saved after training
     confusion_matrix.png
@@ -133,7 +132,6 @@ Output: (batch, 6) logits
          cow       0.96      0.96      0.96        23
          dog       0.94      0.98      0.96        48
         frog       0.94      1.00      0.97        15
-     macaque       1.00      1.00      1.00       200
     accuracy                           0.98       398
 ```
 
@@ -172,7 +170,7 @@ predict_file("my_recording.wav")
 | YashNita/Animal-Sound-Dataset | Public | [GitHub](https://github.com/YashNita/Animal-Sound-Dataset) |
 | ESC-50 | CC BY-NC | [GitHub](https://github.com/karolpiczak/ESC-50) |
 | earthspecies macaques | CC0 | [Internet Archive](https://archive.org/details/macaque_coo_calls) |
-
+| AI hub | ? | [AI hub] https://aihub.or.kr/aihubdata/data/view.do?currMenu=115&topMenu=100&aihubDataSe=data&dataSetSn=644 |
 ---
 
 ## Common Issues
